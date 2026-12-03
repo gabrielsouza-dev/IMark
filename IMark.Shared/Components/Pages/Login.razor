@@ -76,12 +76,16 @@
 
         try
         {
-            bool success = await AuthService.LoginAsync(_loginRequest);
+            var status = await AuthService.LoginAsync(_loginRequest);
 
-            if (success)
+            if (status == LoginStatus.Success)
             {
                 await JwtAuthStateProvider.NotifyLoginAsync();
                 Navigation.NavigateTo("/");
+            }
+            else if (status == LoginStatus.AccessDenied)
+            {
+                _errorMessage = "Administradores não possuem acesso ao IMark. Entre com uma conta de funcionário.";
             }
             else
             {

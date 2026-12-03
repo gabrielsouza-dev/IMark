@@ -1,5 +1,7 @@
 ﻿using IMark.Shared.Interfaces;
+using IMark.Shared.Models.Enums;
 using IMark.Shared.Models.Requests;
+using System.Net;
 using System.Net.Http.Json;
 
 namespace IMark.Shared.Services;
@@ -15,16 +17,17 @@ public class AuthService
         _tokenStorage = tokenStorage;
     }
 
-    public async Task<bool> LoginAsync(LoginRequest loginRequest)
+    public async Task<LoginStatus> LoginAsync(LoginRequest loginRequest)
     {
         var response = await _http.PostAsJsonAsync("api/auth/login", loginRequest);
-        if (!response.IsSuccessStatusCode) return false;
+        if (response.StatusCode == HttpStatusCode.Forbidden) return LoginStatus.AccessDenied;
+        if (!response.IsSuccessStatusCode) return LoginStatus.InvalidCredentials;
 
         var result = await response.Content.ReadFromJsonAsync<LoginResult>();
-        if (result?.Token == null) return false;
+        if (result?.Token == null) return LoginStatus.InvalidCredentials;
 
         await _tokenStorage.SaveTokenAsync(result.Token);
-        return true;
+        return LoginStatus.Success;
     }
 
     public async Task LogoutAsync() => await _tokenStorage.RemoveTokenAsync();
