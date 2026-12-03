@@ -4,6 +4,9 @@
 >
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(IMark.Shared.Components.Layout.MainLayout)">
+            <Authorizing>
+                <div class="loading-center">Carregando...</div>
+            </Authorizing>
             <NotAuthorized>
                 <RedirectToLogin />
             </NotAuthorized>
