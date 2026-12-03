@@ -3,7 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:IMark.App"
              xmlns:components="clr-namespace:IMark.App.Components"
-             x:Class="IMark.App.MainPage">
+             x:Class="IMark.App.MainPage"
+             BackgroundColor="#F5F7FA"
+             SafeAreaEdges="{OnPlatform Android=Container, Default=None}">
 
     <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
         <BlazorWebView.RootComponents>
