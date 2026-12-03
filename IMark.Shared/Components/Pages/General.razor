@@ -47,60 +47,41 @@
 
 
                             <td>
-
                                 <div class="times">
-
                                     @foreach (var check in timeEntry.Checks.OrderBy(c => c.TimestampLocal))
                                     {
                                         <span>
                                             @check.TimestampLocal.ToString("HH:mm")
                                         </span>
                                     }
-
                                 </div>
 
                             </td>
-
 
                             <td>
                                 @timeEntry.HoursWorked.ToString(@"hh\:mm\:ss")
                             </td>
 
-
                             <td>
                                 @(timeEntry.IsConsistent ? "Consistente" : "Inconsistente")
                             </td>
-
 
                             <td>
                                 @(timeEntry.Status == TimeEntryStatus.Accepted
                                     ? "Aceito"
                                     : "Pendente")
                             </td>
-
-
                         </tr>
                     }
-
                 </tbody>
-
             </table>
-
         </div>
 
-
-
         <!-- MOBILE -->
-
         <div class="mobile-list">
-
-
             @foreach (var (timeEntry, index) in _timeEntries.Select((c, i) => (c, i + 1)))
             {
-
                 <div class="record-card">
-
-
                     <div class="card-header">
 
                         <div>
@@ -115,7 +96,6 @@
 
                         </div>
 
-
                         <span class="status
                             @(timeEntry.Status == TimeEntryStatus.Accepted
                                   ? "accepted"
@@ -124,25 +104,16 @@
                             @(timeEntry.Status == TimeEntryStatus.Accepted
                                 ? "Aceito"
                                 : "Pendente")
-
                         </span>
-
 
                     </div>
 
-
-
                     <div class="card-section">
-
 
                         <div class="section-label">
                             Horários
                         </div>
-
-
                         <div class="times">
-
-
                             @foreach (var check in timeEntry.Checks.OrderBy(c => c.TimestampLocal))
                             {
 
@@ -151,19 +122,10 @@
                                 </span>
 
                             }
-
-
                         </div>
-
-
                     </div>
 
-
-
-
                     <div class="card-info">
-
-
                         <div>
                             <span>Total</span>
 
@@ -172,39 +134,23 @@
                             </strong>
                         </div>
 
-
-
                         <div>
-
                             <span>Consistência</span>
-
 
                             <strong class="
                                 @(timeEntry.IsConsistent
                                         ? "consistent"
                                         : "inconsistent")">
-
                                 @(timeEntry.IsConsistent
                                     ? "Consistente"
                                     : "Inconsistente")
-
                             </strong>
-
                         </div>
-
-
                     </div>
-
-
                 </div>
-
             }
-
-
         </div>
-
     }
-
 </div>
 
 
@@ -226,5 +172,4 @@
             NavigationManager.NavigateTo($"/error?code={(int)ex.StatusCode!}", forceLoad: false);
         }
     }
-
 }
