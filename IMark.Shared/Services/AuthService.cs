@@ -1,4 +1,5 @@
 ﻿using IMark.Shared.Interfaces;
+using IMark.Shared.Models.DTO.DemoLogins;
 using IMark.Shared.Models.Enums;
 using IMark.Shared.Models.Requests;
 using System.Net;
@@ -29,6 +30,9 @@ public class AuthService
         await _tokenStorage.SaveTokenAsync(result.Token);
         return LoginStatus.Success;
     }
+
+    public async Task<DemoLoginsDTO?> GetDemoLoginsAsync()
+        => await _http.GetFromJsonAsync<DemoLoginsDTO>("api/demo-logins");
 
     public async Task LogoutAsync() => await _tokenStorage.RemoveTokenAsync();
 }

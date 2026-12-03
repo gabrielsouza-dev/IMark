@@ -21,7 +21,7 @@ public class AuthTokenHandler : DelegatingHandler
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
-        var publicPaths = new[] { "/api/auth/login" };
+        var publicPaths = new[] { "/api/auth/login", "/api/demo-logins" };
         var isPublic = publicPaths.Any(p => request.RequestUri?.PathAndQuery.StartsWith(p, StringComparison.OrdinalIgnoreCase) == true);
 
         if (isPublic)

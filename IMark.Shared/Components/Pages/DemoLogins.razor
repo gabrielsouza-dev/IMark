@@ -1,0 +1,97 @@
+@page "/demo-logins"
+@inject AuthService AuthService
+@inject JwtAuthStateProvider JwtAuthStateProvider
+@inject NavigationManager Navigation
+
+<PageTitle>Logins de demonstração</PageTitle>
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h4 class="fw-semibold mb-1">Logins de demonstração</h4>
+        <p class="text-muted small mb-2">
+            Contas de funcionários criadas automaticamente pelo seed. Usuários cadastrados depois não aparecem nesta lista.
+        </p>
+        <a href="/Login" class="small text-muted">Voltar ao login</a>
+    </div>
+
+    @if (_isLoading)
+    {
+        <div class="text-center py-5">
+            <span class="spinner-border" role="status" aria-hidden="true"></span>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(_errorMessage))
+    {
+        <div class="alert alert-danger small" role="alert">@_errorMessage</div>
+    }
+    else if (_logins is null || !_logins.Companies.Any(c => c.Users.Any()))
+    {
+        <div class="alert alert-secondary">Nenhum login de demonstração encontrado.</div>
+    }
+    else
+    {
+        @foreach (var company in _logins.Companies.Where(c => c.Users.Any()))
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-header fw-semibold">@company.CompanyTradeName</div>
+
+                <ul class="list-group list-group-flush">
+                    @foreach (var login in company.Users)
+                    {
+                        <li class="list-group-item">
+                            @RenderLogin(login)
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private DemoLoginsDTO? _logins;
+    private string? _errorMessage;
+    private bool _isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _logins = await AuthService.GetDemoLoginsAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Demo Logins Error: {ex}");
+            _errorMessage = "Não foi possível carregar os logins de demonstração.";
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private async Task Enter(DemoLoginDTO login)
+    {
+        var status = await AuthService.LoginAsync(new LoginRequest { Email = login.Email, Password = login.Password });
+
+        if (status == LoginStatus.Success)
+        {
+            await JwtAuthStateProvider.NotifyLoginAsync();
+            Navigation.NavigateTo("/");
+        }
+        else
+        {
+            _errorMessage = "Não foi possível entrar com este login.";
+        }
+    }
+
+    private RenderFragment RenderLogin(DemoLoginDTO login) => @<div class="d-flex flex-wrap gap-2 align-items-center">
+        <div class="flex-grow-1">
+            <div class="fw-semibold">@login.FullName</div>
+            <div class="text-muted small">@login.JobTitle</div>
+            <div class="small"><code>@login.Email</code></div>
+            <div class="small"><code>@login.Password</code></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" @onclick="() => Enter(login)">Entrar</button>
+    </div>;
+}
