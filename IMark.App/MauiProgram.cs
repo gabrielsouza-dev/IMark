@@ -14,7 +14,7 @@ namespace IMark.App
                 if (Android.OS.Build.Brand == "google")
                     return "https://10.0.2.2:7094"; // emulator
 
-                return "http://192.168.15.11:7094"; // device físico
+                return "https://localhost:7094"; // device físico (usa adb reverse tcp:7094 tcp:7094)
             #elif IOS || MACCATALYST
                 return "https://localhost:7094";
             #else
