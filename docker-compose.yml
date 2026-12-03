@@ -1,0 +1,14 @@
+services:
+  imark.web:
+    image: gabrielsouz/imark:latest-alpine
+    container_name: imark-web
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - ${IMARK_PORT:-8080}:80
+    environment:
+      - API_UPSTREAM=${API_UPSTREAM:?defina API_UPSTREAM no .env}
+    extra_hosts:
+      - host.docker.internal:host-gateway
