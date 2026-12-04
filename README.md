@@ -59,6 +59,22 @@ cd IMark
 
 dotnet run --project IMark.Web
 
+### Web em container (Docker Compose)
+
+Imagem multi-stage: `dotnet publish` do `IMark.Web` e nginx servindo os arquivos,
+com `/api/` encaminhado ao IManager.
+
+```bash
+cp .env.Example .env      # ajuste IMARK_PORT e API_UPSTREAM
+docker compose up -d --build
+```
+
+- `IMARK_PORT`: porta publicada no host (padrão `8080`).
+- `API_UPSTREAM`: destino do `/api/`. Em dev, `http://host.docker.internal:5001`
+  (IManager publicado no host); na VPS, o serviço do IManager na mesma rede do compose.
+
+O app MAUI (`IMark.App`) não roda em container.
+
 ### Mobile (Android/iOS)
 
 Abra a solution no Visual Studio, selecione o projeto IMark.App,

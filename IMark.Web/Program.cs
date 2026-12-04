@@ -26,7 +26,7 @@ builder.Services.AddSingleton(sp =>
     handler.InnerHandler = new HttpClientHandler();
     return new HttpClient(handler)
     {
-        BaseAddress = new Uri("https://localhost:7094")
+        BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
     };
 });
 
