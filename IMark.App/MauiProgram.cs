@@ -3,6 +3,7 @@ using IMark.Shared.Interfaces;
 using IMark.Shared.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.Extensions.Logging;
+using System.Reflection;
 
 namespace IMark.App
 {
@@ -10,6 +11,13 @@ namespace IMark.App
     {
         private static string GetBaseAddress()
         {
+            // URL definida no build (-p:ApiBaseUrl=...) vence os endereços de desenvolvimento
+            var configured = typeof(MauiProgram).Assembly
+                .GetCustomAttributes<AssemblyMetadataAttribute>()
+                .FirstOrDefault(a => a.Key == "ApiBaseUrl")?.Value;
+            if (!string.IsNullOrWhiteSpace(configured))
+                return configured;
+
             #if ANDROID
                 if (Android.OS.Build.Brand == "google")
                     return "https://10.0.2.2:7094"; // emulator
