@@ -6,7 +6,7 @@ Recursos Humanos [IManager](https://github.com/GabrielSouDev/IManager).
 
 ---
 
-## 🧱 Arquitetura
+## Arquitetura
 
 O projeto é composto por três camadas principais:
 
@@ -16,7 +16,7 @@ O projeto é composto por três camadas principais:
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - Registro de ponto (entrada, saída, intervalos)
 - Autenticação segura via JWT
@@ -25,7 +25,7 @@ O projeto é composto por três camadas principais:
 
 ---
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - [.NET MAUI Blazor Hybrid](https://learn.microsoft.com/aspnet/core/blazor/hybrid/)
 - [Blazor WebAssembly](https://learn.microsoft.com/aspnet/core/blazor/webassembly/)
@@ -35,7 +35,7 @@ O projeto é composto por três camadas principais:
 
 ---
 
-## 📦 Pré-requisitos
+## Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - Visual Studio 2022+ com workloads:
@@ -46,7 +46,7 @@ O projeto é composto por três camadas principais:
 
 ---
 
-## 🚀 Como executar
+## Como executar
 
 Clone o repositório:
 
@@ -82,8 +82,8 @@ escolha o dispositivo/emulador e execute com F5.
 
 ---
 
-## 🔗 Integração
+## Integração
 
-O IMark se comunica com a API do [IManager](https://github.com/GabrielSouDev/IManager),
+O IMark se comunica com a API do [IManager](https://github.com/gabrielsouza-dev/IManager),
 sistema responsável pela gestão de RH, folha de pagamento e holerites.
 A autenticação é realizada via token JWT fornecido pela API do IManager.
